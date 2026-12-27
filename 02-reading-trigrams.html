@@ -1,1 +1,755 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Eight Trigrams — How to Read a Trigram</title>
+
+<style>
+:root {
+  --paper: #f4f1e9;
+  --ink: #292923;
+  --muted: #77766e;
+  --red: #a64d40;
+  --line: #d8d3c8;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+  min-height: 100vh;
+}
+
+.presentation {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 30px 6vw 24px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.topbar span:last-child { color: var(--red); }
+
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 1100px;
+  margin: 45px auto 35px;
+  display: flex;
+  align-items: center;
+}
+
+.scene {
+  width: 100%;
+  display: none;
+  grid-template-columns: 1fr 0.9fr;
+  gap: 7vw;
+  align-items: center;
+}
+
+.scene.active {
+  display: grid;
+  animation: appear 650ms ease both;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(13px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.scene-text { max-width: 560px; }
+
+.eyebrow {
+  font-family: Arial, sans-serif;
+  color: var(--red);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-size: 11px;
+  margin-bottom: 22px;
+}
+
+h1 {
+  font-size: clamp(42px, 6vw, 76px);
+  line-height: 1.05;
+  font-weight: normal;
+  margin: 0 0 25px;
+  letter-spacing: -2px;
+}
+
+p {
+  font-size: clamp(17px, 1.7vw, 21px);
+  line-height: 1.75;
+  color: #55544e;
+  margin: 0;
+}
+
+.visual {
+  min-height: 330px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.caption {
+  position: absolute;
+  bottom: 5px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  color: var(--muted);
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.trigram {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 180px;
+}
+
+.trigram-line {
+  height: 12px;
+  width: 100%;
+  background: var(--ink);
+  transition: opacity 400ms ease;
+}
+
+.trigram-line.broken {
+  background: transparent;
+  display: flex;
+  justify-content: space-between;
+}
+
+.trigram-line.broken::before,
+.trigram-line.broken::after {
+  content: "";
+  width: 42%;
+  height: 12px;
+  background: var(--ink);
+}
+
+.position-list {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+  width: 100%;
+  max-width: 320px;
+}
+
+.position {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 13px;
+}
+
+.position-number {
+  color: var(--red);
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  width: 25px;
+}
+
+.position-name { font-size: 23px; }
+
+.position small {
+  display: block;
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 1px;
+  margin-top: 5px;
+}
+
+.example-layout {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 35px;
+}
+
+.example-symbol {
+  font-size: 105px;
+  line-height: 1;
+}
+
+.example-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.example-info strong {
+  font-size: 30px;
+  font-weight: normal;
+}
+
+.example-info span {
+  font-family: Arial, sans-serif;
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.example-info p {
+  font-size: 15px;
+  max-width: 150px;
+}
+
+.family-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 13px;
+  width: 100%;
+  max-width: 420px;
+}
+
+.family-card {
+  border: 1px solid var(--line);
+  padding: 16px;
+  min-height: 105px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.family-card strong {
+  font-size: 21px;
+  font-weight: normal;
+}
+
+.family-card small {
+  font-family: Arial, sans-serif;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.family-card.parent {
+  border-color: var(--red);
+}
+
+.family-card.parent small { color: var(--red); }
+
+.family-card.wide {
+  grid-column: span 2;
+  min-height: 75px;
+}
+
+.family-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  width: 100%;
+  max-width: 440px;
+}
+
+.family-column h3 {
+  font-weight: normal;
+  font-size: 21px;
+  margin: 0 0 15px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.family-column div {
+  padding: 12px 0;
+  font-size: 19px;
+  border-bottom: 1px solid var(--line);
+}
+
+.family-column small {
+  display: block;
+  font-family: Arial, sans-serif;
+  color: var(--muted);
+  font-size: 10px;
+  margin-top: 5px;
+}
+
+.line-key {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  width: 100%;
+  max-width: 340px;
+}
+
+.key-item {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-size: 20px;
+}
+
+.key-item .trigram-line {
+  width: 90px;
+}
+
+.bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  font-family: Arial, sans-serif;
+}
+
+.progress-wrap {
+  flex: 1;
+  height: 2px;
+  background: var(--line);
+  max-width: 400px;
+}
+
+.progress {
+  height: 2px;
+  background: var(--red);
+  width: 0%;
+  transition: width 500ms ease;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+button {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  padding: 11px 18px;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 200ms, color 200ms;
+}
+
+button:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.counter {
+  font-size: 12px;
+  color: var(--muted);
+  min-width: 48px;
+  text-align: center;
+}
+
+.chapter-link {
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  color: var(--muted);
+  text-decoration: none;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 3px;
+}
+
+.chapter-link:hover { color: var(--red); }
+
+@media (max-width: 700px) {
+  .presentation { padding: 22px; }
+  main { margin: 35px auto; }
+
+  .scene.active {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .visual { min-height: 240px; }
+  h1 { font-size: 45px; }
+  p { font-size: 17px; }
+
+  .bottom { flex-wrap: wrap; }
+  .progress-wrap {
+    order: 3;
+    flex-basis: 100%;
+    max-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+</style>
+</head>
+
+<body>
+<div class="presentation">
+
+<header class="topbar">
+  <span>The Eight Trigrams</span>
+  <span>02 — Reading the Trigrams</span>
+</header>
+
+<main>
+
+<!-- SCENE 1 -->
+<section class="scene active">
+  <div class="scene-text">
+    <div class="eyebrow">Section Two</div>
+    <h1>How to read a trigram</h1>
+    <p>
+      Before looking at the individual trigrams, we need to understand
+      how they are constructed. A trigram is read from the bottom
+      upward. This is important because the position of a line changes
+      how the entire symbol is interpreted.
+    </p>
+  </div>
+
+  <div class="visual">
+    <div style="text-align:center">
+      <div class="trigram" style="margin:auto">
+        <div class="trigram-line"></div>
+        <div class="trigram-line broken"></div>
+        <div class="trigram-line"></div>
+      </div>
+      <div class="caption">A trigram has three lines</div>
+    </div>
+  </div>
+</section>
+
+<!-- SCENE 2 -->
+<section class="scene">
+  <div class="scene-text">
+    <div class="eyebrow">Reading direction</div>
+    <h1>Begin at the bottom</h1>
+    <p>
+      The bottom line is the first line. The middle is the second.
+      The top is the third. The trigram is therefore read upward,
+      one position at a time.
+    </p>
+  </div>
+
+  <div class="visual">
+    <div class="position-list">
+      <div class="position">
+        <span class="position-number">03</span>
+        <div class="position-name">Top line
+          <small>THIRD</small>
+        </div>
+      </div>
+      <div class="position">
+        <span class="position-number">02</span>
+        <div class="position-name">Middle line
+          <small>SECOND</small>
+        </div>
+      </div>
+      <div class="position">
+        <span class="position-number">01</span>
+        <div class="position-name">Bottom line
+          <small>FIRST — READ THIS ONE FIRST</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCENE 3 -->
+<section class="scene">
+  <div class="scene-text">
+    <div class="eyebrow">An example</div>
+    <h1>Qian — 乾</h1>
+    <p>
+      For example, the trigram Qián is made from three solid yang
+      lines. Each of its three positions contains an unbroken line.
+      Its traditional symbol is ☰.
+    </p>
+  </div>
+
+  <div class="visual">
+    <div class="example-layout">
+      <div class="example-symbol">☰</div>
+      <div class="example-info">
+        <strong>乾</strong>
+        <span>QIÁN</span>
+        <p>Three solid yang lines</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCENE 4 -->
+<section class="scene">
+  <div class="scene-text">
+    <div class="eyebrow">The opposite pattern</div>
+    <h1>Kun — 坤</h1>
+    <p>
+      Its opposite is Kūn, made from three broken yin lines.
+      Every position contains a broken line. Its symbol is ☷.
+    </p>
+  </div>
+
+  <div class="visual">
+    <div class="example-layout">
+      <div class="example-symbol">☷</div>
+      <div class="example-info">
+        <strong>坤</strong>
+        <span>KŪN</span>
+        <p>Three broken yin lines</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCENE 5 -->
+<section class="scene">
+  <div class="scene-text">
+    <div class="eyebrow">The remaining patterns</div>
+    <h1>Six combinations</h1>
+    <p>
+      The remaining six trigrams each contain a combination of yin
+      and yang lines. Their differences depend on which line is
+      solid and which lines are broken.
+    </p>
+  </div>
+
+  <div class="visual">
+    <div class="line-key">
+      <div class="key-item">
+        <div class="trigram-line"></div>
+        <span>Solid — Yang</span>
+      </div>
+      <div class="key-item">
+        <div class="trigram-line broken"></div>
+        <span>Broken — Yin</span>
+      </div>
+      <div style="border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:14px;line-height:1.6">
+        The arrangement of these lines creates each distinct trigram.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCENE 6 -->
+<section class="scene">
+  <div class="scene-text">
+    <div class="eyebrow">A symbolic family</div>
+    <h1>The trigram family</h1>
+    <p>
+      Traditional explanations also organize the eight trigrams
+      into a symbolic family. Heaven, Qián, is the father, and
+      Earth, Kūn, is the mother. The other six are described as
+      three sons and three daughters.
+    </p>
+  </div>
+
+  <div class="visual">
+    <div class="family-grid">
+      <div class="family-card parent">
+        <strong>乾 — Qián</strong>
+        <small>FATHER · HEAVEN</small>
+      </div>
+      <div class="family-card parent">
+        <strong>坤 — Kūn</strong>
+        <small>MOTHER · EARTH</small>
+      </div>
+      <div class="family-card">
+        <strong>Three sons</strong>
+        <small>ZHÈN · KǍN · GÈN</small>
+      </div>
+      <div class="family-card">
+        <strong>Three daughters</strong>
+        <small>XÙN · LÍ · DUÌ</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCENE 7 -->
+<section class="scene">
+  <div class="scene-text">
+    <div class="eyebrow">The sons and daughters</div>
+    <h1>Two groups of three</h1>
+    <p>
+      The three sons are Zhèn, Kǎn, and Gèn. The three daughters
+      are Xùn, Lí, and Duì. Each is distinguished by the position
+      of the line that differs from the other two.
+    </p>
+  </div>
+
+  <div class="visual">
+    <div class="family-columns">
+      <div class="family-column">
+        <h3>Three sons</h3>
+        <div>震<small>ZHÈN</small></div>
+        <div>坎<small>KǍN</small></div>
+        <div>艮<small>GÈN</small></div>
+      </div>
+      <div class="family-column">
+        <h3>Three daughters</h3>
+        <div>巽<small>XÙN</small></div>
+        <div>离<small>LÍ</small></div>
+        <div>兑<small>DUÌ</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCENE 8 -->
+<section class="scene">
+  <div class="scene-text">
+    <div class="eyebrow">Understanding the differences</div>
+    <h1>Position creates meaning</h1>
+    <p>
+      The position of the single line that differs from the other
+      two helps determine the symbolic family relationship.
+      The arrangement of the lines is what distinguishes one
+      trigram from another.
+    </p>
+  </div>
+
+  <div class="visual">
+    <div style="text-align:center">
+      <div class="trigram" style="margin:auto">
+        <div class="trigram-line broken"></div>
+        <div class="trigram-line broken"></div>
+        <div class="trigram-line"></div>
+      </div>
+      <div class="caption">The arrangement of the three lines matters</div>
+    </div>
+  </div>
+</section>
+
+<!-- SCENE 9 -->
+<section class="scene">
+  <div class="scene-text">
+    <div class="eyebrow">A symbolic system</div>
+    <h1>Not literal people</h1>
+    <p>
+      This does not mean that the trigrams are literal people.
+      The family structure is a commonly used system for describing
+      relationships and patterns of change. It gives us another way
+      to understand how the eight trigrams relate to one another.
+    </p>
+  </div>
+
+  <div class="visual">
+    <div class="family-grid">
+      <div class="family-card parent">
+        <strong>乾</strong>
+        <small>HEAVEN · FATHER</small>
+      </div>
+      <div class="family-card parent">
+        <strong>坤</strong>
+        <small>EARTH · MOTHER</small>
+      </div>
+      <div class="family-card wide">
+        <strong>Six related trigrams</strong>
+        <small>THREE SONS · THREE DAUGHTERS</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="bottom">
+  <a class="chapter-link" href="index.html">← Introduction</a>
+
+  <div class="counter" id="counter">01 / 09</div>
+
+  <div class="progress-wrap">
+    <div class="progress" id="progress"></div>
+  </div>
+
+  <div class="controls">
+    <button id="back" onclick="changeScene(-1)">Back</button>
+    <button id="next" onclick="changeScene(1)">Continue →</button>
+  </div>
+</footer>
+
+</div>
+
+<script>
+const scenes = document.querySelectorAll(".scene");
+const progress = document.getElementById("progress");
+const counter = document.getElementById("counter");
+const back = document.getElementById("back");
+const next = document.getElementById("next");
+
+let current = 0;
+
+function showScene(index) {
+  scenes[current].classList.remove("active");
+
+  current = Math.max(0, Math.min(index, scenes.length - 1));
+
+  scenes.forEach((scene, i) => {
+    scene.classList.toggle("active", i === current);
+  });
+
+  const number = String(current + 1).padStart(2, "0");
+  const total = String(scenes.length).padStart(2, "0");
+
+  counter.textContent = number + " / " + total;
+  progress.style.width = ((current + 1) / scenes.length * 100) + "%";
+
+  back.disabled = current === 0;
+  next.textContent = current === scenes.length - 1
+    ? "Next section →"
+    : "Continue →";
+}
+
+function changeScene(direction) {
+  if (current === scenes.length - 1 && direction === 1) {
+    window.location.href = "03-body-correspondences.html";
+    return;
+  }
+
+  showScene(current + direction);
+}
+
+document.addEventListener("keydown", function(event) {
+  if (event.key === "ArrowRight" || event.key === " ") {
+    event.preventDefault();
+    changeScene(1);
+  }
+
+  if (event.key === "ArrowLeft") {
+    changeScene(-1);
+  }
+
+  if (event.key.toLowerCase() === "f") {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen?.();
+    } else {
+      document.exitFullscreen?.();
+    }
+  }
+});
+
+showScene(0);
+</script>
+
+</body>
+</html>
+
