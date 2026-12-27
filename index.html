@@ -810,13 +810,13 @@ function showScene(index) {
 
   back.disabled = current === 0;
   next.textContent = current === scenes.length - 1
-    ? "Start again ↺"
+   ? "Continue to Section 2 →"
     : "Continue →";
 }
 
 function changeScene(direction) {
   if (current === scenes.length - 1 && direction === 1) {
-    showScene(0);
+    window.location.href = "02-reading-trigrams.html";
   } else {
     showScene(current + direction);
   }
