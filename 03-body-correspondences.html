@@ -1,675 +1,142 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Section 3 — The Eight Trigrams and the Human Body</title>
-
+<title>Body Correspondences — Eight Trigrams</title>
 <style>
-:root {
-  --paper: #f4f1e9;
-  --ink: #292923;
-  --muted: #77766e;
-  --red: #a64d40;
-  --line: #d8d3c8;
-}
-
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  background: var(--paper);
-  color: var(--ink);
-  font-family: Georgia, serif;
-  min-height: 100vh;
-}
-
-header {
-  padding: 25px 7%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid var(--line);
-  font-family: Arial, sans-serif;
-}
-
-header span {
-  color: var(--muted);
-  font-size: 12px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-}
-
-header a {
-  color: var(--red);
-  text-decoration: none;
-  font-size: 13px;
-}
-
-main {
-  min-height: calc(100vh - 145px);
-  padding: 55px 9%;
-  display: flex;
-  align-items: center;
-}
-
-.scene {
-  display: none;
-  width: 100%;
-  max-width: 1100px;
-  margin: auto;
-  grid-template-columns: 1.1fr 0.9fr;
-  gap: 75px;
-  align-items: center;
-}
-
-.scene.active {
-  display: grid;
-  animation: appear 0.5s ease;
-}
-
-@keyframes appear {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.eyebrow {
-  color: var(--red);
-  font-family: Arial, sans-serif;
-  text-transform: uppercase;
-  letter-spacing: 3px;
-  font-size: 11px;
-  margin-bottom: 22px;
-}
-
-h1 {
-  font-size: clamp(36px, 5vw, 62px);
-  line-height: 1.1;
-  font-weight: normal;
-  margin: 0 0 25px;
-}
-
-p {
-  font-size: 18px;
-  line-height: 1.8;
-  color: #55544e;
-  margin: 0 0 18px;
-}
-
-.visual {
-  min-height: 330px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-direction: column;
-  border-left: 1px solid var(--line);
-  padding: 30px;
-  text-align: center;
-}
-
-.visual h2 {
-  font-size: 26px;
-  font-weight: normal;
-  margin: 0 0 12px;
-}
-
-.visual p {
-  font-size: 14px;
-  max-width: 290px;
-}
-
-.trigram {
-  display: flex;
-  flex-direction: column;
-  gap: 9px;
-  width: 125px;
-  margin: 25px auto;
-}
-
-.yang {
-  height: 10px;
-  width: 100%;
-  background: var(--ink);
-}
-
-.yin {
-  display: flex;
-  gap: 13px;
-  height: 10px;
-}
-
-.yin span {
-  flex: 1;
-  background: var(--ink);
-}
-
-.symbol {
-  font-size: 65px;
-  color: var(--red);
-  margin: 12px 0;
-}
-
-.big-number {
-  font-size: 100px;
-  color: var(--red);
-  line-height: 1;
-}
-
-.mapping {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  width: 100%;
-  max-width: 360px;
-  text-align: left;
-}
-
-.mapping div {
-  border-bottom: 1px solid var(--line);
-  padding: 10px 4px;
-  font-size: 16px;
-}
-
-.mapping strong {
-  color: var(--red);
-  font-weight: normal;
-  display: block;
-  margin-bottom: 5px;
-}
-
-.quote {
-  font-size: 23px;
-  line-height: 1.6;
-  color: var(--ink);
-  max-width: 390px;
-}
-
-.small-note {
-  font-family: Arial, sans-serif;
-  font-size: 12px;
-  color: var(--muted);
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  margin-top: 20px;
-}
-
-footer {
-  border-top: 1px solid var(--line);
-  padding: 20px 7%;
-  display: flex;
-  align-items: center;
-  gap: 25px;
-  font-family: Arial, sans-serif;
-}
-
-.counter {
-  color: var(--muted);
-  font-size: 12px;
-  white-space: nowrap;
-}
-
-.progress-track {
-  height: 2px;
-  background: var(--line);
-  flex: 1;
-}
-
-.progress {
-  height: 2px;
-  width: 10%;
-  background: var(--red);
-  transition: width 0.4s ease;
-}
-
-button {
-  border: 1px solid var(--line);
-  background: transparent;
-  color: var(--ink);
-  padding: 11px 19px;
-  font-size: 13px;
-  cursor: pointer;
-}
-
-button:hover:not(:disabled) {
-  border-color: var(--red);
-  color: var(--red);
-}
-
-button:disabled {
-  opacity: 0.3;
-  cursor: default;
-}
-
-@media (max-width: 750px) {
-  main {
-    padding: 35px 7%;
-  }
-
-  .scene.active {
-    grid-template-columns: 1fr;
-    gap: 25px;
-  }
-
-  .visual {
-    border-left: none;
-    border-top: 1px solid var(--line);
-    min-height: 230px;
-    padding-top: 25px;
-  }
-
-  h1 {
-    font-size: 39px;
-  }
-
-  p {
-    font-size: 16px;
-  }
-
-  footer {
-    gap: 12px;
-    padding: 16px 5%;
-  }
-
-  button {
-    padding: 10px 12px;
-  }
-}
+:root{--paper:#f4f1e9;--ink:#292722;--muted:#777166;--red:#a64d40;--line:#d8d0c2}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--paper);color:var(--ink)}
+body{font-family:Georgia,'Times New Roman',serif;overflow:hidden}
+.deck{height:100svh;display:flex;flex-direction:column;padding:clamp(22px,4vw,58px) clamp(22px,7vw,100px) 22px}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:16px;color:var(--muted);font:11px/1.4 Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.topline .section{color:var(--red)}
+main{position:relative;flex:1;min-height:0;display:grid;place-items:center}
+.slide{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:clamp(24px,5vw,72px);opacity:0;transform:translateX(24px);pointer-events:none;transition:opacity .55s ease,transform .55s ease}
+.slide.active{opacity:1;transform:translateX(0);pointer-events:auto}
+.copy{width:min(100%,760px);max-height:100%;overflow:auto}
+.kicker{font:11px/1.4 Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--red);margin:0 0 20px}
+h1{font-size:clamp(36px,6vw,76px);font-weight:normal;line-height:1.06;margin:0 0 24px;letter-spacing:-.035em}
+h2{font-size:clamp(28px,4vw,50px);font-weight:normal;line-height:1.12;margin:0 0 22px}
+p{font-size:clamp(19px,2.1vw,27px);line-height:1.62;margin:0 0 18px}
+.mapping{font-size:clamp(26px,4vw,48px);line-height:1.2;max-width:680px}
+.mapping .name{color:var(--red)}
+.art{flex:0 1 43%;max-width:470px;width:43%;height:min(66vh,620px);display:flex;align-items:center;justify-content:center}
+.art img{display:block;max-width:100%;max-height:100%;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;filter:saturate(.83);}
+.art.wide{max-width:520px}
+.intro-art{width:38%;max-width:390px;height:min(62vh,560px)}
+.sequence{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 34px;margin-top:28px}
+.sequence div{font-size:clamp(17px,1.8vw,23px);line-height:1.35;border-bottom:1px solid var(--line);padding:0 0 12px}
+.sequence b{font-weight:normal;color:var(--red)}
+.closing{max-width:980px}
+.closing p{font-size:clamp(17px,1.65vw,22px);line-height:1.55}
+.bottom{display:flex;align-items:center;gap:20px;border-top:1px solid var(--line);padding-top:15px;font:12px Arial,sans-serif;color:var(--muted)}
+.counter{white-space:nowrap;font-variant-numeric:tabular-nums;letter-spacing:.08em}
+.progress{height:2px;background:var(--line);flex:1;overflow:hidden}
+.progress-fill{height:100%;width:0;background:var(--red);transition:width .35s ease}
+.controls{display:flex;align-items:center;gap:8px}
+button{border:1px solid var(--line);background:transparent;color:var(--ink);font:12px Arial,sans-serif;padding:9px 13px;cursor:pointer;transition:background .2s,border-color .2s}
+button:hover{border-color:var(--red);color:var(--red)}
+button:disabled{opacity:.35;cursor:default}
+button:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.site-link{text-align:center;padding-top:12px;font:12px Arial,sans-serif}
+.site-link a{color:var(--red);text-decoration:none}
+.site-link a:hover{text-decoration:underline}
+@media(max-width:720px){.deck{padding:20px 20px 16px}.slide{flex-direction:column;gap:16px;justify-content:center}.copy{width:100%;max-height:54%;}.art{width:min(65%,300px);height:34%;max-width:none;flex:none}.intro-art{width:45%;height:32%}.sequence{gap:10px 18px;margin-top:18px}.sequence div{font-size:16px;padding-bottom:8px}.closing{max-height:85%}.closing p{font-size:16px}.bottom{gap:10px}.controls button{padding:8px 10px}}
+@media(prefers-reduced-motion:reduce){.slide,.progress-fill{transition:none}}
 </style>
 </head>
-
 <body>
-
-<header>
-  <span>The Eight Trigrams and the Human Body</span>
-  <a href="02-reading-trigrams.html">← Previous section</a>
-</header>
-
-<main>
-
-<!-- SCENE 1 -->
-<section class="scene active">
-  <div>
-    <div class="eyebrow">Section 03 · The Body</div>
-    <h1>The Eight Trigrams and the Human Form</h1>
-    <p>
-      Perhaps the most intriguing application of the Eight Trigrams
-      is their mapping to the human form.
-    </p>
-    <p>
-      In traditional Chinese thought, the natural world and the
-      human body could be understood through systems of symbolic
-      correspondence.
-    </p>
-  </div>
-  <div class="visual">
-    <div class="symbol">☯</div>
-    <h2>Nature and the Body</h2>
-    <p>Two realms interpreted through a shared symbolic language.</p>
-  </div>
-</section>
-
-<!-- SCENE 2 -->
-<section class="scene">
-  <div>
-    <div class="eyebrow">A symbolic correspondence</div>
-    <h1>A Map of the Body</h1>
-    <p>
-      Each of the eight trigrams is matched with a human body part
-      in a traditional system of correspondence.
-    </p>
-    <p>
-      Together, these associations create what can be described
-      as a symbolic map of the body.
-    </p>
-  </div>
-  <div class="visual">
-    <div class="big-number">8</div>
-    <h2>Trigrams</h2>
-    <p>Eight natural symbols, each associated with a part of the human form.</p>
-  </div>
-</section>
-
-<!-- SCENE 3 -->
-<section class="scene">
-  <div>
-    <div class="eyebrow">The classical sequence</div>
-    <h1>The Eight Body Correspondences</h1>
-    <p>
-      The classical sequence assigns each trigram a particular
-      body part.
-    </p>
-    <p>
-      These are the eight associations presented in this section.
-    </p>
-  </div>
-  <div class="visual">
-    <div class="mapping">
-      <div><strong>Qián ☰</strong>Head</div>
-      <div><strong>Kūn ☷</strong>Abdomen</div>
-      <div><strong>Zhèn ☳</strong>Feet</div>
-      <div><strong>Xùn ☴</strong>Thighs</div>
-      <div><strong>Kǎn ☵</strong>Ears</div>
-      <div><strong>Lí ☲</strong>Eyes</div>
-      <div><strong>Gèn ☶</strong>Hands</div>
-      <div><strong>Duì ☱</strong>Mouth</div>
-    </div>
-  </div>
-</section>
-
-<!-- SCENE 4 -->
-<section class="scene">
-  <div>
-    <div class="eyebrow">Heaven and Earth</div>
-    <h1>Head and Abdomen</h1>
-    <p>
-      Qián, representing Heaven, corresponds to the head.
-      The head is at the top of the body, just as Heaven is
-      above the natural world.
-    </p>
-    <p>
-      Kūn, representing Earth, corresponds to the abdomen.
-      The belly encloses and contains, echoing the image of Earth.
-    </p>
-  </div>
-  <div class="visual">
-    <div class="mapping">
-      <div>
-        <strong>☰ Qián · Heaven</strong>
-        Head
+<div class="deck">
+  <div class="topline"><span class="section">Section 3</span><span>Eight Trigrams · Body Correspondences</span></div>
+  <main id="slides">
+    <section class="slide active">
+      <div class="copy"><p class="kicker">The Human Form</p><h1>Body<br>Correspondences</h1><p>Perhaps the most intriguing application of the Eight Trigrams is their mapping to the human form.</p></div>
+      <div class="art intro-art"><img src="images/head-048.jpg" alt="Historical anatomical illustration of a human skull"></div>
+    </section>
+    <section class="slide">
+      <div class="copy"><p>Each of the eight trigrams is matched with a human body part in a treatise…</p><p style="margin-top:26px">The classical sequence is:</p>
+        <div class="sequence">
+          <div><b>Qián</b> represents the head.</div><div><b>Kūn</b> represents the abdomen.</div>
+          <div><b>Zhèn</b> represents the feet.</div><div><b>Xùn</b> represents the thighs.</div>
+          <div><b>Kan</b> represents the ears.</div><div><b>Lí</b> represents the eyes.</div>
+          <div><b>Gèn</b> represents the hands.</div><div><b>Duì</b> represents the mouth.</div>
+        </div>
       </div>
-      <div>
-        <strong>☷ Kūn · Earth</strong>
-        Abdomen
+      <div class="art"><img src="images/feet-049.jpg" alt="Historical anatomical illustration of the human skeleton"></div>
+    </section>
+    <section class="slide"><div class="copy"><p class="kicker">Qián</p><p class="mapping"><span class="name">Qián</span> represents the head.</p></div><div class="art"><img src="images/head-048.jpg" alt="Historical anatomical illustration of the skull"></div></section>
+    <section class="slide"><div class="copy"><p class="kicker">Kūn</p><p class="mapping"><span class="name">Kūn</span> represents the abdomen.</p></div><div class="art"><img src="images/abdomen-072.jpg" alt="Historical anatomical illustration of the digestive organs"></div></section>
+    <section class="slide"><div class="copy"><p class="kicker">Zhèn</p><p class="mapping"><span class="name">Zhèn</span> represents the feet.</p></div><div class="art"><img src="images/feet-049.jpg" alt="Historical anatomical illustration of the skeleton, including feet"></div></section>
+    <section class="slide"><div class="copy"><p class="kicker">Xùn</p><p class="mapping"><span class="name">Xùn</span> represents the thighs.</p></div><div class="art"><img src="images/thighs-056.jpg" alt="Historical anatomical illustration of the human musculature"></div></section>
+    <section class="slide"><div class="copy"><p class="kicker">Kan</p><p class="mapping"><span class="name">Kan</span> represents the ears.</p></div><div class="art"><img src="images/ears-100.jpg" alt="Detail of the ear in a historical anatomical illustration"></div></section>
+    <section class="slide"><div class="copy"><p class="kicker">Lí</p><p class="mapping"><span class="name">Lí</span> represents the eyes.</p></div><div class="art"><img src="images/eyes-100.jpg" alt="Detail of the eye in a historical anatomical illustration"></div></section>
+    <section class="slide"><div class="copy"><p class="kicker">Gèn</p><p class="mapping"><span class="name">Gèn</span> represents the hands.</p></div><div class="art"><img src="images/hands-052.jpg" alt="Historical anatomical illustration of the bones of the hand"></div></section>
+    <section class="slide"><div class="copy"><p class="kicker">Duì</p><p class="mapping"><span class="name">Duì</span> represents the mouth.</p></div><div class="art"><img src="images/mouth-100-crop.jpg" alt="Detail of the mouth and jaw in a historical anatomical illustration"></div></section>
+    <section class="slide">
+      <div class="copy closing">
+        <p>Collectively the eight mappings create a "map of the body".</p>
+        <p>Now what justification is there for these choices of body parts?</p>
+        <p>The various explanations appeal to correspondences between, on the one hand, the place or function of the body part and, on the other hand, the natural image symbolized by the trigram.</p>
       </div>
-    </div>
-    <div class="small-note">Position and containment</div>
-  </div>
-</section>
-
-<!-- SCENE 5 -->
-<section class="scene">
-  <div>
-    <div class="eyebrow">Movement and stillness</div>
-    <h1>Feet and Thighs</h1>
-    <p>
-      Zhèn, representing Thunder, corresponds to the feet.
-      Thunder suggests movement and sudden activity, while
-      the feet allow the body to move.
-    </p>
-    <p>
-      Xùn, representing Wind, corresponds to the thighs.
-      This is another traditional association within the
-      eight-part mapping.
-    </p>
-  </div>
-  <div class="visual">
-    <div class="mapping">
-      <div>
-        <strong>☳ Zhèn · Thunder</strong>
-        Feet
+    </section>
+    <section class="slide">
+      <div class="copy closing">
+        <p class="kicker">The logic of correspondence</p>
+        <p>"The head is on top, like Heaven; the belly encloses, like Earth; the feet are for motion like Thunder; the eyes are for seeing, like Fire which illuminates.</p>
       </div>
-      <div>
-        <strong>☴ Xùn · Wind</strong>
-        Thighs
+    </section>
+    <section class="slide">
+      <div class="copy closing">
+        <p class="kicker">The logic of correspondence</p>
+        <p>The ears are for hearing, and Water is deep (and thus linked to listening); the hands can grasp or check, like a Mountain which stands still."</p>
       </div>
-    </div>
-    <div class="small-note">Movement and natural imagery</div>
-  </div>
-</section>
-
-<!-- SCENE 6 -->
-<section class="scene">
-  <div>
-    <div class="eyebrow">Sensing the world</div>
-    <h1>Ears and Eyes</h1>
-    <p>
-      Kǎn, representing Water, corresponds to the ears.
-      Water is associated with depth, which was used to
-      connect it symbolically with hearing and listening.
-    </p>
-    <p>
-      Lí, representing Fire, corresponds to the eyes.
-      Fire gives light, and light makes seeing possible.
-    </p>
-  </div>
-  <div class="visual">
-    <div class="mapping">
-      <div>
-        <strong>☵ Kǎn · Water</strong>
-        Ears
+    </section>
+    <section class="slide">
+      <div class="copy closing">
+        <p>Such arguments are, of course, entirely rhetorical.</p>
+        <p>Obviously the eight trigrams do not, for example, represent eight parts of a body, nor do the eight trigrams offer an account of how the parts work.</p>
+        <p>There are, too, different historical versions of such a "correspondence diagram" (and so too different assignments of trigrams to specific body parts, do not assume that a diagram found in a historical text matches these assignments!).</p>
       </div>
-      <div>
-        <strong>☲ Lí · Fire</strong>
-        Eyes
-      </div>
-    </div>
-    <div class="small-note">Hearing and seeing</div>
+    </section>
+  </main>
+  <div class="bottom">
+    <div class="counter" id="counter">01 / 14</div><div class="progress"><div class="progress-fill" id="progress"></div></div>
+    <div class="controls"><button id="back" type="button">← Back</button><button id="next" type="button">Continue →</button><button id="full" type="button" aria-label="Toggle fullscreen">Fullscreen</button></div>
   </div>
-</section>
-
-<!-- SCENE 7 -->
-<section class="scene">
-  <div>
-    <div class="eyebrow">Action and expression</div>
-    <h1>Hands and Mouth</h1>
-    <p>
-      Gèn, representing Mountain, corresponds to the hands.
-      The hands can grasp, hold, or check movement, while
-      the mountain represents stillness.
-    </p>
-    <p>
-      Duì, representing Lake, corresponds to the mouth.
-      This completes the traditional sequence of eight
-      body correspondences.
-    </p>
-  </div>
-  <div class="visual">
-    <div class="mapping">
-      <div>
-        <strong>☶ Gèn · Mountain</strong>
-        Hands
-      </div>
-      <div>
-        <strong>☱ Duì · Lake</strong>
-        Mouth
-      </div>
-    </div>
-    <div class="small-note">Holding and expression</div>
-  </div>
-</section>
-
-<!-- SCENE 8 -->
-<section class="scene">
-  <div>
-    <div class="eyebrow">Why these associations?</div>
-    <h1>How Were They Explained?</h1>
-    <p>
-      What justification is there for choosing these particular
-      body parts?
-    </p>
-    <p>
-      Traditional explanations appeal to similarities between
-      the position or function of a body part and the natural
-      image represented by its trigram.
-    </p>
-  </div>
-  <div class="visual">
-    <div class="quote">
-      "The head is on top, like Heaven; the belly encloses,
-      like Earth."
-    </div>
-    <div class="small-note">An example of symbolic reasoning</div>
-  </div>
-</section>
-
-<!-- SCENE 9 -->
-<section class="scene">
-  <div>
-    <div class="eyebrow">Natural images and the body</div>
-    <h1>Finding the Connections</h1>
-    <p>
-      The feet are for motion, like Thunder.
-      The eyes are for seeing, like Fire which illuminates.
-    </p>
-    <p>
-      The ears are for hearing, linked to the depth of Water.
-      The hands can grasp or check, like a Mountain which stands still.
-    </p>
-  </div>
-  <div class="visual">
-    <div class="mapping">
-      <div><strong>Heaven</strong>Head · Above</div>
-      <div><strong>Earth</strong>Abdomen · Enclosing</div>
-      <div><strong>Thunder</strong>Feet · Motion</div>
-      <div><strong>Fire</strong>Eyes · Illumination</div>
-      <div><strong>Water</strong>Ears · Depth</div>
-      <div><strong>Mountain</strong>Hands · Stillness</div>
-    </div>
-  </div>
-</section>
-
-<!-- SCENE 10 -->
-<section class="scene">
-  <div>
-    <div class="eyebrow">An important distinction</div>
-    <h1>Symbolism, Not Anatomy</h1>
-    <p>
-      Such arguments are entirely rhetorical.
-      The eight trigrams do not literally represent eight
-      parts of a body, nor do they explain how those parts work.
-    </p>
-    <p>
-      These correspondences are symbolic interpretations,
-      not a scientific account of human anatomy.
-    </p>
-  </div>
-  <div class="visual">
-    <div class="symbol">☯</div>
-    <h2>A symbolic system</h2>
-    <p>Meaning is created through interpretation, not anatomical explanation.</p>
-  </div>
-</section>
-
-<!-- SCENE 11 -->
-<section class="scene">
-  <div>
-    <div class="eyebrow">Historical variations</div>
-    <h1>Not Every Map Is the Same</h1>
-    <p>
-      Different historical texts preserve different versions
-      of these correspondence diagrams.
-    </p>
-    <p>
-      The assignments of trigrams to particular body parts
-      can therefore vary. A diagram found in one historical
-      text should not automatically be assumed to match
-      the sequence presented here.
-    </p>
-  </div>
-  <div class="visual">
-    <div class="big-number">8</div>
-    <h2>One tradition, different interpretations</h2>
-    <p>Historical correspondence systems were not always identical.</p>
-  </div>
-</section>
-
-<!-- SCENE 12 -->
-<section class="scene">
-  <div>
-    <div class="eyebrow">Section 03 · Conclusion</div>
-    <h1>A Symbolic Map</h1>
-    <p>
-      The eight body correspondences show how the natural
-      images of the trigrams could be extended to understand
-      the human form.
-    </p>
-    <p>
-      They reveal a way of thinking in which the human body
-      and the natural world were interpreted through
-      patterns of correspondence.
-    </p>
-  </div>
-  <div class="visual">
-    <div class="symbol">☰ ☷ ☳ ☴</div>
-    <div class="symbol">☵ ☲ ☶ ☱</div>
-    <h2>Eight Trigrams</h2>
-    <p>Eight symbolic connections between nature and the body.</p>
-  </div>
-</section>
-
-</main>
-
-<footer>
-  <div class="counter" id="counter">01 / 12</div>
-  <div class="progress-track">
-    <div class="progress" id="progress"></div>
-  </div>
-  <button id="back" onclick="changeScene(-1)" disabled>← Back</button>
-  <button id="next" onclick="changeScene(1)">Continue →</button>
-</footer>
-
+  <div class="site-link"><a href="04-qian-heaven.html">Continue to Section 4 →</a></div>
+</div>
 <script>
-const scenes = document.querySelectorAll(".scene");
-const counter = document.getElementById("counter");
-const progress = document.getElementById("progress");
-const back = document.getElementById("back");
-const next = document.getElementById("next");
-
-let current = 0;
-
-function showScene(index) {
-  scenes[current].classList.remove("active");
-  current = Math.max(0, Math.min(index, scenes.length - 1));
-
-  scenes.forEach((scene, i) => {
-    scene.classList.toggle("active", i === current);
-  });
-
-  const number = String(current + 1).padStart(2, "0");
-  const total = String(scenes.length).padStart(2, "0");
-
-  counter.textContent = number + " / " + total;
-  progress.style.width = ((current + 1) / scenes.length * 100) + "%";
-
-  back.disabled = current === 0;
-  next.textContent = current === scenes.length - 1
-    ? "Continue to Section 4 →"
-    : "Continue →";
+const slides=[...document.querySelectorAll('.slide')];
+const counter=document.getElementById('counter');
+const progress=document.getElementById('progress');
+const back=document.getElementById('back');
+const next=document.getElementById('next');
+let current=0;
+function showSlide(index){
+  current=Math.max(0,Math.min(index,slides.length-1));
+  slides.forEach((slide,i)=>slide.classList.toggle('active',i===current));
+  counter.textContent=String(current+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');
+  progress.style.width=((current+1)/slides.length*100)+'%';
+  back.disabled=current===0;
+  next.disabled=current===slides.length-1;
 }
-
-function changeScene(direction) {
-  if (current === scenes.length - 1 && direction === 1) {
-    window.location.href = "04-qian-heaven.html";
-  } else {
-    showScene(current + direction);
-  }
-}
-
-document.addEventListener("keydown", function(event) {
-  if (event.key === "ArrowRight") changeScene(1);
-  if (event.key === "ArrowLeft") changeScene(-1);
-
-  if (event.key.toLowerCase() === "f") {
-    if (!document.fullscreenElement) {
-      document.documentElement.requestFullscreen();
-    } else {
-      document.exitFullscreen();
-    }
+back.addEventListener('click',()=>showSlide(current-1));
+next.addEventListener('click',()=>showSlide(current+1));
+document.getElementById('full').addEventListener('click',()=>{
+  if(!document.fullscreenElement){document.documentElement.requestFullscreen?.();}
+  else{document.exitFullscreen?.();}
+});
+document.addEventListener('keydown',event=>{
+  if(event.key==='ArrowRight'||event.key===' '){event.preventDefault();showSlide(current+1);}
+  if(event.key==='ArrowLeft'){event.preventDefault();showSlide(current-1);}
+  if(event.key.toLowerCase()==='f'){
+    if(!document.fullscreenElement){document.documentElement.requestFullscreen?.();}
+    else{document.exitFullscreen?.();}
   }
 });
-
-showScene(0);
+showSlide(0);
 </script>
-
 </body>
 </html>
-
