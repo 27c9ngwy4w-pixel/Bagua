@@ -758,7 +758,7 @@ button:disabled {
   </main>
 
   <footer class="bottom">
-    <div class="counter" id="counter">01 / 10</div>
+    <div class="counter" id="counter">01 / 09</div>
 
     <div class="progress-wrap">
       <div class="progress" id="progress"></div>
@@ -772,24 +772,6 @@ button:disabled {
 
 </div>
 
-<section class="scene">
-  <div>
-    <div class="eyebrow">Introduction · New Slide</div>
-    <h1>Your New Slide Title</h1>
-    <p>
-      Put your narration or explanation here.
-    </p>
-    <p>
-      Add another paragraph if needed.
-    </p>
-  </div>
-
-  <div class="visual">
-    <div class="symbol">☯</div>
-    <h2>Your Visual Title</h2>
-    <p>A short explanation of the visual.</p>
-  </div>
-</section>
 <script>
 const scenes = document.querySelectorAll(".scene");
 const progress = document.getElementById("progress");
@@ -816,7 +798,7 @@ function showScene(index) {
 
   back.disabled = current === 0;
   next.textContent = current === scenes.length - 1
-   ? "Continue to Section 2 →"
+    ? "Continue to Section 2 →"
     : "Continue →";
 }
 
