@@ -1,1 +1,306 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Qián — Heaven</title>
 
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #eee9df;
+  color: #302c27;
+  font-family: Georgia, serif;
+}
+
+.slideshow {
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+.slide {
+  display: none;
+  height: 100%;
+  padding: 65px 9%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 55px;
+  animation: fade 0.7s ease;
+}
+
+.slide.active {
+  display: flex;
+}
+
+.copy {
+  flex: 1;
+  max-width: 560px;
+}
+
+.kicker {
+  color: #a45c4b;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  font-size: 12px;
+}
+
+h1 {
+  font-size: clamp(42px, 6vw, 76px);
+  font-weight: normal;
+  line-height: 1.05;
+  margin: 18px 0 25px;
+}
+
+p {
+  font-size: 19px;
+  line-height: 1.8;
+}
+
+.art {
+  flex: 1;
+  max-width: 480px;
+}
+
+.art img {
+  width: 100%;
+  max-height: 520px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.trigram {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  width: 190px;
+  margin: auto;
+}
+
+.trigram span {
+  display: block;
+  height: 13px;
+  width: 100%;
+  background: #302c27;
+  border-radius: 2px;
+}
+
+.bottom {
+  position: absolute;
+  bottom: 24px;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  align-items: center;
+  color: #8d8174;
+  font-size: 13px;
+}
+
+.nav {
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: #a45c4b;
+  font-family: Georgia, serif;
+  font-size: 20px;
+}
+
+@keyframes fade {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media(max-width: 700px) {
+  .slide {
+    flex-direction: column;
+    justify-content: center;
+    padding: 35px 8%;
+    gap: 15px;
+  }
+
+  .art {
+    max-width: 260px;
+  }
+
+  p {
+    font-size: 16px;
+  }
+
+  .art img {
+    max-height: 240px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<main class="slideshow">
+
+  <!-- SLIDE 1 -->
+  <section class="slide active">
+    <div class="copy">
+      <p class="kicker">The First Trigram</p>
+      <h1>Qián<br>乾</h1>
+      <p>The first trigram is Qián, 乾, or Heaven.</p>
+    </div>
+    <div class="art">
+      <div class="trigram">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 2 -->
+  <section class="slide">
+    <div class="copy">
+      <p class="kicker">The Structure</p>
+      <h1>Three Yang Lines</h1>
+      <p>The trigram is three unbroken, yang lines.</p>
+    </div>
+    <div class="art">
+      <div class="trigram">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 3 -->
+  <section class="slide">
+    <div class="copy">
+      <p class="kicker">The Characteristics</p>
+      <h1>The Nature of Yang</h1>
+      <p>With three yang lines it takes on the characteristics of yang: forceful, active, creative and so on.</p>
+    </div>
+    <div class="art">
+      <img src="images/heavenpic.jpeg" alt="Heaven and mountains">
+    </div>
+  </section>
+
+  <!-- SLIDE 4 -->
+  <section class="slide">
+    <div class="copy">
+      <p class="kicker">The Family</p>
+      <h1>The Father</h1>
+      <p>In the imagery of the family it is the father. More generally it can signify being a leader, taking the initiative, being strong and so on, getting things started and so on.</p>
+    </div>
+    <div class="art">
+      <img src="images/heavenpic.jpeg" alt="Heaven">
+    </div>
+  </section>
+
+  <!-- SLIDE 5 -->
+  <section class="slide">
+    <div class="copy">
+      <p class="kicker">The Human Form</p>
+      <h1>The Head</h1>
+      <p>The body part associated with Qián is the head.</p>
+    </div>
+    <div class="art">
+      <img src="images/headphoto.jpeg" alt="Anatomical illustration of the head">
+    </div>
+  </section>
+
+  <!-- SLIDE 6 -->
+  <section class="slide">
+    <div class="copy">
+      <p class="kicker">Position & Correspondence</p>
+      <h1>Above All</h1>
+      <p>This can be seen in various ways, one of which is in terms of position: the head is at the top of the body and similarly Heaven is at the top of the cosmic arrangement.</p>
+    </div>
+    <div class="art">
+      <img src="images/heavenpic.jpeg" alt="Heaven above the mountains">
+    </div>
+  </section>
+
+  <!-- SLIDE 7 -->
+  <section class="slide">
+    <div class="copy">
+      <p class="kicker">Authority & Direction</p>
+      <h1>The Leading Position</h1>
+      <p>As a result the head and the top of the body is, appropriately enough, associated with being a leader, taking direction and so on, and having the power to survey one"s environment.</p>
+    </div>
+    <div class="art">
+      <img src="images/headphoto.jpeg" alt="Anatomical illustration of the head">
+    </div>
+  </section>
+
+  <!-- SLIDE 8 -->
+  <section class="slide">
+    <div class="copy">
+      <p class="kicker">A Deeper Connection</p>
+      <h1>More Than Position</h1>
+      <p>In this sense the association between Qián and the head is, to say the least, rich. It"s not just that Heaven is "above" and the head is "above"; there are a host of other associations here, such as authority, strength, initiative and so on.</p>
+    </div>
+    <div class="art">
+      <div class="trigram">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 9 -->
+  <section class="slide">
+    <div class="copy">
+      <p class="kicker">The Central Principle</p>
+      <h1>Establishing Order</h1>
+      <p>But, in some ways, all of this is to highlight what Qián is doing, that is, establishing an order:</p>
+    </div>
+    <div class="art">
+      <img src="images/heavenpic.jpeg" alt="Traditional landscape">
+    </div>
+  </section>
+
+  <!-- SLIDE 10 -->
+  <section class="slide">
+    <div class="copy">
+      <p class="kicker">The Human Form</p>
+      <h1>The Highest Place</h1>
+      <p>just so, in the body the "top" place, or most "Heavenly" place, is taken by the head.</p>
+    </div>
+    <div class="art">
+      <img src="images/headphoto.jpeg" alt="Anatomical illustration of the head">
+    </div>
+  </section>
+
+</main>
+
+<div class="bottom">
+  <button class="nav" onclick="changeSlide(-1)">←</button>
+  <span class="counter" id="counter">01 / 10</span>
+  <button class="nav" onclick="changeSlide(1)">→</button>
+</div>
+
+<script>
+const slides = document.querySelectorAll(".slide");
+let current = 0;
+
+function changeSlide(direction) {
+  slides[current].classList.remove("active");
+
+  current = (current + direction + slides.length) % slides.length;
+
+  slides[current].classList.add("active");
+
+  document.getElementById("counter").textContent =
+    String(current + 1).padStart(2, "0") +
+    " / " +
+    String(slides.length).padStart(2, "0");
+}
+
+document.addEventListener("keydown", function(e) {
+  if (e.key === "ArrowRight") changeSlide(1);
+  if (e.key === "ArrowLeft") changeSlide(-1);
+});
+</script>
+
+</body>
+</html>
+```
