@@ -65,6 +65,9 @@ p {
 .art {
   flex: 1;
   max-width: 480px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 .art img {
@@ -90,6 +93,35 @@ p {
   border-radius: 2px;
 }
 
+/* TEXT-ONLY SLIDES */
+
+.text-only {
+  justify-content: center;
+}
+
+.text-only .copy {
+  max-width: 790px;
+}
+
+.text-only h1 {
+  font-size: clamp(48px, 7vw, 88px);
+}
+
+.text-only p:not(.kicker) {
+  max-width: 760px;
+  font-size: 21px;
+  line-height: 1.9;
+}
+
+/* FATHER PAINTING */
+
+.father-art img {
+  max-height: 570px;
+  object-fit: contain;
+}
+
+/* NAVIGATION */
+
 .bottom {
   position: absolute;
   bottom: 24px;
@@ -113,8 +145,14 @@ p {
 }
 
 @keyframes fade {
-  from { opacity: 0; transform: translateY(12px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @media(max-width: 700px) {
@@ -129,12 +167,20 @@ p {
     max-width: 260px;
   }
 
+  .art img {
+    max-height: 240px;
+  }
+
   p {
     font-size: 16px;
   }
 
-  .art img {
-    max-height: 240px;
+  .text-only .copy {
+    max-width: 100%;
+  }
+
+  .text-only p:not(.kicker) {
+    font-size: 17px;
   }
 }
 </style>
@@ -173,14 +219,11 @@ p {
   </section>
 
   <!-- SLIDE 3 -->
-  <section class="slide">
+  <section class="slide text-only">
     <div class="copy">
       <p class="kicker">The Characteristics</p>
       <h1>The Nature of Yang</h1>
       <p>With three yang lines it takes on the characteristics of yang: forceful, active, creative and so on.</p>
-    </div>
-    <div class="art">
-      <img src="images/heavenpic.jpeg" alt="Heaven and mountains">
     </div>
   </section>
 
@@ -191,8 +234,9 @@ p {
       <h1>The Father</h1>
       <p>In the imagery of the family it is the father. More generally it can signify being a leader, taking the initiative, being strong and so on, getting things started and so on.</p>
     </div>
-    <div class="art">
-      <img src="images/heavenpic.jpeg" alt="Heaven">
+    <div class="art father-art">
+      <img src="images/FS-8381_23.webp"
+           alt="Traditional Chinese family painting depicting a father with his family">
     </div>
   </section>
 
@@ -204,7 +248,8 @@ p {
       <p>The body part associated with Qián is the head.</p>
     </div>
     <div class="art">
-      <img src="images/headphoto.jpeg" alt="Anatomical illustration of the head">
+      <img src="images/headphoto.jpeg"
+           alt="Anatomical illustration of the head">
     </div>
   </section>
 
@@ -216,19 +261,17 @@ p {
       <p>This can be seen in various ways, one of which is in terms of position: the head is at the top of the body and similarly Heaven is at the top of the cosmic arrangement.</p>
     </div>
     <div class="art">
-      <img src="images/heavenpic.jpeg" alt="Heaven above the mountains">
+      <img src="images/heavenpic.jpeg"
+           alt="Heaven above the mountains">
     </div>
   </section>
 
   <!-- SLIDE 7 -->
-  <section class="slide">
+  <section class="slide text-only">
     <div class="copy">
       <p class="kicker">Authority & Direction</p>
       <h1>The Leading Position</h1>
       <p>As a result the head and the top of the body is, appropriately enough, associated with being a leader, taking direction and so on, and having the power to survey one"s environment.</p>
-    </div>
-    <div class="art">
-      <img src="images/headphoto.jpeg" alt="Anatomical illustration of the head">
     </div>
   </section>
 
@@ -247,26 +290,20 @@ p {
   </section>
 
   <!-- SLIDE 9 -->
-  <section class="slide">
+  <section class="slide text-only">
     <div class="copy">
       <p class="kicker">The Central Principle</p>
       <h1>Establishing Order</h1>
       <p>But, in some ways, all of this is to highlight what Qián is doing, that is, establishing an order:</p>
     </div>
-    <div class="art">
-      <img src="images/heavenpic.jpeg" alt="Traditional landscape">
-    </div>
   </section>
 
   <!-- SLIDE 10 -->
-  <section class="slide">
+  <section class="slide text-only">
     <div class="copy">
       <p class="kicker">The Human Form</p>
       <h1>The Highest Place</h1>
       <p>just so, in the body the "top" place, or most "Heavenly" place, is taken by the head.</p>
-    </div>
-    <div class="art">
-      <img src="images/headphoto.jpeg" alt="Anatomical illustration of the head">
     </div>
   </section>
 
@@ -307,5 +344,7 @@ document.addEventListener("keydown", function(e) {
     Continue to Section 5 →
   </a>
 </div>
+
 </body>
 </html>
+```
