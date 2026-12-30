@@ -1,0 +1,383 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kūn — Earth</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #eee9df;
+  color: #302c27;
+  font-family: Georgia, serif;
+}
+
+.slideshow {
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+.slide {
+  display: none;
+  height: 100%;
+  padding: 65px 9%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 55px;
+  animation: fade 0.7s ease;
+}
+
+.slide.active {
+  display: flex;
+}
+
+.copy {
+  flex: 1;
+  max-width: 560px;
+}
+
+.kicker {
+  color: #a45c4b;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  font-size: 12px;
+}
+
+h1 {
+  font-size: clamp(42px, 6vw, 76px);
+  font-weight: normal;
+  line-height: 1.05;
+  margin: 18px 0 25px;
+}
+
+p {
+  font-size: 19px;
+  line-height: 1.8;
+}
+
+.art {
+  flex: 1;
+  max-width: 480px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.art img {
+  width: 100%;
+  max-height: 520px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.trigram {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  width: 190px;
+  margin: auto;
+}
+
+.trigram span {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  height: 13px;
+}
+
+.trigram span::before,
+.trigram span::after {
+  content: "";
+  display: block;
+  width: 43%;
+  height: 13px;
+  background: #302c27;
+  border-radius: 2px;
+}
+
+/* TEXT-ONLY SLIDES */
+
+.text-only {
+  justify-content: center;
+}
+
+.text-only .copy {
+  max-width: 790px;
+}
+
+.text-only h1 {
+  font-size: clamp(48px, 7vw, 88px);
+}
+
+.text-only p:not(.kicker) {
+  max-width: 760px;
+  font-size: 21px;
+  line-height: 1.9;
+}
+
+/* IMAGE STYLING */
+
+.mother-art img {
+  max-height: 570px;
+}
+
+.earth-art img {
+  max-height: 540px;
+}
+
+.abdomen-art img {
+  max-height: 520px;
+}
+
+/* NAVIGATION */
+
+.bottom {
+  position: absolute;
+  bottom: 24px;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  align-items: center;
+  color: #8d8174;
+  font-size: 13px;
+}
+
+.nav {
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: #a45c4b;
+  font-family: Georgia, serif;
+  font-size: 20px;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media(max-width: 700px) {
+  .slide {
+    flex-direction: column;
+    justify-content: center;
+    padding: 35px 8%;
+    gap: 15px;
+  }
+
+  .art {
+    max-width: 260px;
+  }
+
+  .art img {
+    max-height: 240px;
+  }
+
+  p {
+    font-size: 16px;
+  }
+
+  .text-only .copy {
+    max-width: 100%;
+  }
+
+  .text-only p:not(.kicker) {
+    font-size: 17px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<main class="slideshow">
+
+  <!-- SLIDE 1 -->
+  <section class="slide active">
+    <div class="copy">
+      <p class="kicker">The Second Trigram</p>
+      <h1>Kūn<br>坤</h1>
+      <p>The second trigram is Kūn, 坤, which represents Earth.</p>
+    </div>
+    <div class="art">
+      <div class="trigram">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 2 -->
+  <section class="slide">
+    <div class="copy">
+      <p class="kicker">The Structure</p>
+      <h1>Three Yin Lines</h1>
+      <p>Its symbol consists of three broken yin lines.</p>
+    </div>
+    <div class="art">
+      <div class="trigram">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 3 -->
+  <section class="slide text-only">
+    <div class="copy">
+      <p class="kicker">The Characteristics</p>
+      <h1>The Nature of Yin</h1>
+      <p>Where Qián represents the strong and active qualities of Heaven, Kūn represents receptivity, support, and the ability to contain and nurture.</p>
+    </div>
+  </section>
+
+  <!-- SLIDE 4 -->
+  <section class="slide">
+    <div class="copy">
+      <p class="kicker">The Family</p>
+      <h1>The Mother</h1>
+      <p>In the symbolic family structure, Kūn represents the mother.</p>
+    </div>
+    <div class="art mother-art">
+      <img src="images/womenmom.jpeg"
+           alt="Traditional depiction of a mother and child">
+    </div>
+  </section>
+
+  <!-- SLIDE 5 -->
+  <section class="slide">
+    <div class="copy">
+      <p class="kicker">The Human Form</p>
+      <h1>The Abdomen</h1>
+      <p>Its corresponding body part is the abdomen.</p>
+    </div>
+    <div class="art abdomen-art">
+      <img src="images/abdomen.jpeg"
+           alt="Historical anatomical illustration of the abdomen">
+    </div>
+  </section>
+
+  <!-- SLIDE 6 -->
+  <section class="slide text-only">
+    <div class="copy">
+      <p class="kicker">Understanding Earth</p>
+      <h1>The Nature of Earth</h1>
+      <p>To understand this connection, we need to look at how Earth is described in traditional Chinese thought.</p>
+    </div>
+  </section>
+
+  <!-- SLIDE 7 -->
+  <section class="slide">
+    <div class="copy">
+      <p class="kicker">Receptivity & Support</p>
+      <h1>The Giving Earth</h1>
+      <p>Earth receives seeds, holds water, supports plants, and provides a place for things to grow.</p>
+    </div>
+    <div class="art earth-art">
+      <img src="images/earth.jpeg"
+           alt="Traditional landscape representing Earth">
+    </div>
+  </section>
+
+  <!-- SLIDE 8 -->
+  <section class="slide text-only">
+    <div class="copy">
+      <p class="kicker">The Essential Quality</p>
+      <h1>Quiet Strength</h1>
+      <p>It does not need to be constantly moving or visibly active to be essential. Its importance comes from its capacity to support and contain.</p>
+    </div>
+  </section>
+
+  <!-- SLIDE 9 -->
+  <section class="slide text-only">
+    <div class="copy">
+      <p class="kicker">Body Correspondence</p>
+      <h1>Containment</h1>
+      <p>The abdomen is associated with a similar symbolic quality. It is understood as a region that contains and holds things within the body.</p>
+    </div>
+  </section>
+
+  <!-- SLIDE 10 -->
+  <section class="slide text-only">
+    <div class="copy">
+      <p class="kicker">The Classical Explanation</p>
+      <h1>Earth & the Abdomen</h1>
+      <p>This is why the classical explanation connects Kūn with the abdomen. The abdomen is treated as an image of containment, just as Earth is an image of receptivity and support.</p>
+    </div>
+  </section>
+
+  <!-- SLIDE 11 -->
+  <section class="slide text-only">
+    <div class="copy">
+      <p class="kicker">A Deeper Understanding</p>
+      <h1>Receptivity Is Not Weakness</h1>
+      <p>Kūn also helps explain why yin should not be understood as weakness. In this system, receptivity is not the absence of strength. It is a different kind of strength: the ability to support, receive, and sustain.</p>
+    </div>
+  </section>
+
+  <!-- SLIDE 12 -->
+  <section class="slide text-only">
+    <div class="copy">
+      <p class="kicker">The Eight Trigrams</p>
+      <h1>Heaven & Earth</h1>
+      <p>Together, Qián and Kūn represent a fundamental relationship in the Eight Trigrams. Heaven and Earth, activity and receptivity, creation and support. The body correspondence reflects this relationship through the head and the abdomen.</p>
+    </div>
+  </section>
+
+</main>
+
+<div class="bottom">
+  <button class="nav" onclick="changeSlide(-1)">←</button>
+  <span class="counter" id="counter">01 / 12</span>
+  <button class="nav" onclick="changeSlide(1)">→</button>
+</div>
+
+<script>
+const slides = document.querySelectorAll(".slide");
+let current = 0;
+
+function changeSlide(direction) {
+  slides[current].classList.remove("active");
+
+  current = (current + direction + slides.length) % slides.length;
+
+  slides[current].classList.add("active");
+
+  document.getElementById("counter").textContent =
+    String(current + 1).padStart(2, "0") +
+    " / " +
+    String(slides.length).padStart(2, "0");
+}
+
+document.addEventListener("keydown", function(e) {
+  if (e.key === "ArrowRight") changeSlide(1);
+  if (e.key === "ArrowLeft") changeSlide(-1);
+});
+</script>
+
+<div style="text-align:center; margin:20px;">
+  <a href="06-zhen-thunder.html"
+     style="color:#a64d40; text-decoration:none; font-family:Arial,sans-serif;">
+    Continue to Section 6 →
+  </a>
+</div>
+
+</body>
+</html>
+
