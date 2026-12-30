@@ -127,6 +127,15 @@ next.addEventListener('click',()=>showSlide(current+1));
 document.getElementById('full').addEventListener('click',()=>{
   if(!document.fullscreenElement){document.documentElement.requestFullscreen?.();}
   else{document.exitFullscreen?.();}
+ogress.style.width=((current+1)/slides.length*100)+'%';
+  back.disabled=current===0;
+  next.disabled=current===slides.length-1;
+}
+back.addEventListener('click',()=>showSlide(current-1));
+next.addEventListener('click',()=>showSlide(current+1));
+document.getElementById('full').addEventListener('click',()=>{
+  if(!document.fullscreenElement){document.documentElement.requestFullscreen?.();}
+  else{document.exitFullscreen?.();}
 });
 document.addEventListener('keydown',event=>{
   if(event.key==='ArrowRight'||event.key===' '){event.preventDefault();showSlide(current+1);}
@@ -138,5 +147,13 @@ document.addEventListener('keydown',event=>{
 });
 showSlide(0);
 </script>
+
+<div style="text-align:center; margin:20px;">
+  <a href="04-qian-heaven.html"
+     style="color:#a64d40; text-decoration:none; font-family:Arial,sans-serif;">
+    Continue to Section 4 →
+  </a>
+</div>
+
 </body>
 </html>
