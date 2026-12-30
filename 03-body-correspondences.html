@@ -114,37 +114,61 @@ const progress=document.getElementById('progress');
 const back=document.getElementById('back');
 const next=document.getElementById('next');
 let current=0;
+
 function showSlide(index){
   current=Math.max(0,Math.min(index,slides.length-1));
-  slides.forEach((slide,i)=>slide.classList.toggle('active',i===current));
-  counter.textContent=String(current+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');
-  progress.style.width=((current+1)/slides.length*100)+'%';
+
+  slides.forEach((slide,i)=>{
+    slide.classList.toggle('active',i===current);
+  });
+
+  counter.textContent=
+    String(current+1).padStart(2,'0')+
+    ' / '+
+    String(slides.length).padStart(2,'0');
+
+  progress.style.width=
+    ((current+1)/slides.length*100)+'%';
+
   back.disabled=current===0;
   next.disabled=current===slides.length-1;
 }
-back.addEventListener('click',()=>showSlide(current-1));
-next.addEventListener('click',()=>showSlide(current+1));
-document.getElementById('full').addEventListener('click',()=>{
-  if(!document.fullscreenElement){document.documentElement.requestFullscreen?.();}
-  else{document.exitFullscreen?.();}
-ogress.style.width=((current+1)/slides.length*100)+'%';
-  back.disabled=current===0;
-  next.disabled=current===slides.length-1;
-}
-back.addEventListener('click',()=>showSlide(current-1));
-next.addEventListener('click',()=>showSlide(current+1));
-document.getElementById('full').addEventListener('click',()=>{
-  if(!document.fullscreenElement){document.documentElement.requestFullscreen?.();}
-  else{document.exitFullscreen?.();}
+
+back.addEventListener('click',()=>{
+  showSlide(current-1);
 });
-document.addEventListener('keydown',event=>{
-  if(event.key==='ArrowRight'||event.key===' '){event.preventDefault();showSlide(current+1);}
-  if(event.key==='ArrowLeft'){event.preventDefault();showSlide(current-1);}
-  if(event.key.toLowerCase()==='f'){
-    if(!document.fullscreenElement){document.documentElement.requestFullscreen?.();}
-    else{document.exitFullscreen?.();}
+
+next.addEventListener('click',()=>{
+  showSlide(current+1);
+});
+
+document.getElementById('full').addEventListener('click',()=>{
+  if(!document.fullscreenElement){
+    document.documentElement.requestFullscreen?.();
+  }else{
+    document.exitFullscreen?.();
   }
 });
+
+document.addEventListener('keydown',event=>{
+  if(event.key==='ArrowRight'||event.key===' '){
+    event.preventDefault();
+    showSlide(current+1);
+  }
+
+  if(event.key==='ArrowLeft'){
+    showSlide(current-1);
+  }
+
+  if(event.key.toLowerCase()==='f'){
+    if(!document.fullscreenElement){
+      document.documentElement.requestFullscreen?.();
+    }else{
+      document.exitFullscreen?.();
+    }
+  }
+});
+
 showSlide(0);
 </script>
 
