@@ -10,6 +10,10 @@
   box-sizing: border-box;
 }
 
+html {
+  overflow-y: auto;
+}
+
 body {
   margin: 0;
   background: #eee9df;
@@ -18,11 +22,9 @@ body {
 }
 
 .slideshow {
-  min-height: 100vh;
-  height: auto;
+  height: 100vh;
   position: relative;
-  overflow: visible;
-  padding-bottom: 65px;
+  overflow: hidden;
 }
 
 }
@@ -40,7 +42,6 @@ body {
 .slide.active {
   display: flex;
 }
-
 .copy {
   flex: 1;
   max-width: 560px;
